@@ -1,11 +1,11 @@
-/* TEMA DA BIBLIOTECA @imagineapps-team/react */
+/* TEMA DA BIBLIOTECA @welabs-io/react */
 /* The consumer setup of the lib (its README and the ERP front, front/src/styles.css): the theme entry (Tailwind 4,
    tokens, default brand, base) and the `welabs` preset, then the class sources of the compiled components. The lib
    paints only where data-theme="welabs" is set (the Domus block, components/template/Home.tsx); the rest of the page
    keeps its own sheets, which are unlayered and so win over the lib's layered base. */
-@import "@imagineapps-team/react/theme/styles.css";
-@import "@imagineapps-team/react/theme/welabs";
-@source "../node_modules/@imagineapps-team/react/dist/**/*.js";
+@import "@welabs-io/react/theme/styles.css";
+@import "@welabs-io/react/theme/welabs";
+@source "../node_modules/@welabs-io/react/dist/**/*.js";
 
 /* The site's type scale starts at 14 px (components/template/polish.test.tsx): the lib's smallest step follows it;
    the utilities' default transition takes the site's --ease-out and --dur-1 */

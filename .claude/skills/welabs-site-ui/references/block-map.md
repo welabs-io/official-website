@@ -1,6 +1,6 @@
 # De/para: bloco do site → componente da lib
 
-Medido contra `@imagineapps-team/react` 0.18.0 instalado: os nomes foram conferidos nas listas de `export` de `dist/ui/index.d.ts`, `dist/ui/effects.d.ts` e `dist/ui/surfaces.d.ts`, e as props citadas, no MCP `get_component`. Antes de usar, confirme a prop no MCP ou no `.d.ts`: esta tabela orienta, mas não substitui essa conferência.
+Medido contra `@imagineapps-team/react` 0.18.0, o pacote anterior ao `@welabs-io/react`, e ainda não reconferido na versão atual: os nomes foram conferidos nas listas de `export` de `dist/ui/index.d.ts`, `dist/ui/effects.d.ts` e `dist/ui/surfaces.d.ts`, e as props citadas, no MCP `get_component`. Antes de usar, confirme a prop no MCP ou no `.d.ts`: esta tabela orienta, mas não substitui essa conferência.
 
 ## Onde mora cada nome
 

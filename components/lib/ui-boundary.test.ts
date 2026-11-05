@@ -1,6 +1,6 @@
 // TESTES DA FRONTEIRA DA BIBLIOTECA
 // The UI standard of the site (.claude/skills/welabs-site-ui) enforced by tool, not by text: every UI primitive comes
-// from @imagineapps-team/react through the client boundary components/lib/*.tsx, the lib's role tokens are mapped in
+// from @welabs-io/react through the client boundary components/lib/*.tsx, the lib's role tokens are mapped in
 // one place (app/lib.css), and the effects off the brand are never re-exported. What breaks a rule today is a closed
 // list of known failures, each with the phase of the v3 plan that removes it; a known failure that is gone fails the
 // test too, so the lists only shrink as the phases land.
@@ -37,11 +37,11 @@ const tally = (keys: string[]) =>
   );
 
 describe("one client boundary for the lib", () => {
-  it("only components/lib/ imports @imagineapps-team/react", () => {
+  it("only components/lib/ imports @welabs-io/react", () => {
     const outside = SOURCES.filter(
       (f) => !f.startsWith("components/lib/"),
     ).filter((f) =>
-      /(?:from\s*|import\s*\(\s*|require\(\s*)["']@imagineapps-team\/react/.test(
+      /(?:from\s*|import\s*\(\s*|require\(\s*)["']@welabs-io\/react/.test(
         stripJs(read(f)),
       ),
     );

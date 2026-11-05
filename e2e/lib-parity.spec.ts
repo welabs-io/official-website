@@ -1,5 +1,5 @@
 // PARIDADE DOS CONTROLES DO LAB COM A LIB PUBLICADA
-// The published Storybook of @imagineapps-team/react with the welabs brand is the reference for every control of the
+// The published Storybook of @welabs-io/react with the welabs brand is the reference for every control of the
 // site (operator, 2026-10-22). This spec opens the stories, reads the computed style of the lib's own InputGroup,
 // Button and SegmentedControl, reads the same properties on the Relloo carousel's field, its buttons and the toolbar,
 // then on every control of every v3 scene (the carousels' frame indicator in the chrome included), and asserts they

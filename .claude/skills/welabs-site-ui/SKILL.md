@@ -1,19 +1,19 @@
 ---
 name: welabs-site-ui
-description: Padrão de UI do site Welabs (welabs-website) - tokens, primitivas e a fronteira da lib. Como montar qualquer bloco ou seção com @imagineapps-team/react primeiro, pela fronteira components/lib/ui.tsx e pela camada única de tema app/lib.css, com a paleta neutra vigente (tinta #121212, secundário #55565b, borda de campo clara, primária preta), as primitivas de controle com ícone, a escala tipográfica, o alinhamento, a aplicação de marca, as lacunas que ficam locais e os efeitos proibidos. Use antes de criar ou alterar qualquer componente em components/**, folha .module.css, cabeçalho de seção, CTA ou token de cor/tipo deste repositório, e ao perguntar "a lib já tem isso?" aqui. Cena, carrossel e play de produto (arquétipo, aperitivo, orçamento de âmbar, continuidade, testes) ficam em welabs-site-scenes.
+description: Padrão de UI do site Welabs (welabs-website) - tokens, primitivas e a fronteira da lib. Como montar qualquer bloco ou seção com @welabs-io/react primeiro, pela fronteira components/lib/ui.tsx e pela camada única de tema app/lib.css, com a paleta neutra vigente (tinta #121212, secundário #55565b, borda de campo clara, primária preta), as primitivas de controle com ícone, a escala tipográfica, o alinhamento, a aplicação de marca, as lacunas que ficam locais e os efeitos proibidos. Use antes de criar ou alterar qualquer componente em components/**, folha .module.css, cabeçalho de seção, CTA ou token de cor/tipo deste repositório, e ao perguntar "a lib já tem isso?" aqui. Cena, carrossel e play de produto (arquétipo, aperitivo, orçamento de âmbar, continuidade, testes) ficam em welabs-site-scenes.
 ---
 
 # UI do site Welabs
 
-Toda necessidade de UI vai **primeiro** para `@imagineapps-team/react` (versão em `package.json`). CSS à mão só para o que a lib não tem e que está na lista de lacunas abaixo. As regras daqui são cobradas por teste; se um teste reprovar, corrija o código, não o teste.
+Toda necessidade de UI vai **primeiro** para `@welabs-io/react` (versão em `package.json`). CSS à mão só para o que a lib não tem e que está na lista de lacunas abaixo. As regras daqui são cobradas por teste; se um teste reprovar, corrija o código, não o teste.
 
 **Escopo desta skill:** tokens, primitivas e a fronteira da lib, para o site inteiro. Cena, carrossel e play de produto (conceito, arquétipo, aperitivo, orçamento de âmbar, conectores, continuidade, método de teste) estão em `welabs-site-scenes`; texto visível, em `welabs-site-copy`. Movimento e easing: `welabs-site-scenes/references/continuity.md`.
 
 ## 1. Procure na lib, nesta ordem
 
-1. **MCP** `mcp__imagine-react-lib__search_component` -> `get_component` (props, quando usar e quando não usar). Carregue com `ToolSearch` (`select:mcp__imagine-react-lib__search_component,mcp__imagine-react-lib__get_component`). É a busca mais barata.
+1. **MCP da lib** (`https://react-lib.welabs.space/mcp`): `search_component` -> `get_component` (props, quando usar e quando não usar). É a busca mais barata.
 2. **`https://react-lib.welabs.space/llms.txt`**, quando o MCP não responder.
-3. **`node_modules/@imagineapps-team/react/dist/<entrada>.d.ts`**, que é a verdade da versão **instalada**. O MCP serve a publicada, e as duas podem divergir. APIs de tema não estão no registry: `get_api defineBrand` responde "não existe", mas `defineBrand` e `defineBrandInputSchema` existem em `dist/theme/brand.d.ts`.
+3. **`node_modules/@welabs-io/react/dist/<entrada>.d.ts`**, que é a verdade da versão **instalada**. O MCP serve a publicada, e as duas podem divergir. APIs de tema não estão no registry: `get_api defineBrand` responde "não existe", mas `defineBrand` e `defineBrandInputSchema` existem em `dist/theme/brand.d.ts`.
 
 Nunca recomende símbolo de memória. Antes de citar uma prop, confira no MCP ou no `.d.ts`.
 
@@ -21,7 +21,7 @@ Peers: `recharts` e `@tanstack/react-table` **não estão instalados**. `KpiCard
 
 ## 2. Fronteira de import (teste: `components/lib/ui-boundary.test.ts`)
 
-- O pacote não traz `"use client"`. Por isso **só `components/lib/*.tsx` importa `@imagineapps-team/react/*`**, e o resto do site importa de `@/components/lib/ui` (e `@/components/lib/scene` para o kit de cenas).
+- O pacote não traz `"use client"`. Por isso **só `components/lib/*.tsx` importa `@welabs-io/react/*`**, e o resto do site importa de `@/components/lib/ui` (e `@/components/lib/scene` para o kit de cenas).
 - Para precisar de outra entrada (`ui/effects`, `ui/surfaces`, `charts`, `ui/data-table`), crie um irmão com `"use client"` (por exemplo `components/lib/effects.tsx`) e reexporte só os nomes usados. Deep import não resolve (`exports` sem wildcard).
 - Primitiva de UI (botão, input, select, textarea, tabela, badge/chip/pill/tag, card) **não se escreve à mão** em `components/**`:
   - nenhum `<button>`, `<table>`, `<select>`, `<textarea>` ou `<input>` de texto nativo;
@@ -32,7 +32,7 @@ Peers: `recharts` e `@tanstack/react-table` **não estão instalados**. `KpiCard
 ## 3. Uma camada de tema só
 
 - **`app/lib.css` é o único lugar** que liga os tokens de papel da lib às cores do site. O bloco **PAPÉIS DE COR: WELABS UI V3 SOBRE O PRESET** sobrescreve o preset `welabs` da lib (decisão do operador de 22/10, que aposentou o creme e a areia: a areia tinha a temperatura do âmbar e o âmbar se dissolvia). Dois temas sob o interruptor da lib: claro (`:root`, `[data-theme="welabs"]`) e escuro (`[data-mode="dark"]`).
-- A médio prazo, a forma oficial é `defineBrand` (`@imagineapps-team/react/theme/brand`), validada antes com `defineBrandInputSchema`.
+- A médio prazo, a forma oficial é `defineBrand` (`@welabs-io/react/theme/brand`), validada antes com `defineBrandInputSchema`.
 - É **proibido** override de cor por componente: nada de `className="bg-[#efefeb]"`, `style={{ color: "#..." }}`, hex cru em folha de componente ou bloco `[data-theme="welabs"]` em outra folha. Papel de cor que falta vira token novo em `app/lib.css`, como `--indicator-muted`. Efeito com cor própria (`TextShimmer highlightColor`, `BorderBeam color`) recebe o token por prop, centralizado no wrapper de `components/lib/`.
 - Componente da lib que pinta por estilo inline não se corrige com regra de classe, porque o inline vence. O `TypingDots` pinta cada ponto com `background-color: currentColor` inline; por isso a cor dos pontos vem de `color` no `[data-slot="typing-dots"]` (`app/lib.css`). Antes de sobrescrever uma peça da lib, leia o `dist/ui/*.js` dela.
 - O bloco que usa a lib leva `data-theme="welabs"` (`components/template/Home.tsx`, a moldura do kit em `components/scene-kit/Scene.tsx`). Fora dele, `app/lib.css` neutraliza três vazamentos medidos da base da lib: transição de 160 ms, `line-height` 1,5 e `vertical-align: middle`. Ao ampliar o uso da lib, revise essas três exceções, sem duplicá-las.

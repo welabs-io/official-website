@@ -1,10 +1,10 @@
 "use client";
 // FRONTEIRA DA LIB PARA O KIT DE CENAS
-// The pieces of @imagineapps-team/react the scene kit (components/scene-kit) builds on: the detection hooks it reuses
+// The pieces of @welabs-io/react the scene kit (components/scene-kit) builds on: the detection hooks it reuses
 // instead of its own observers, the master-detail layout and separator of a product window, and the motion effects of
 // a scene (items arriving, "typing"). Same client boundary rule as ui.tsx; the effects come from their own entry.
 import type { ComponentProps } from "react";
-import { Timeline as LibTimeline } from "@imagineapps-team/react/ui";
+import { Timeline as LibTimeline } from "@welabs-io/react/ui";
 
 // Alert (a neutral notice, the knowly-answer's barred data) and SegmentedControl (a profile switch) came with the v3
 // scenes (2026-10-22)
@@ -22,9 +22,9 @@ export {
   SplitViewList,
   useInView,
   useReducedMotion,
-} from "@imagineapps-team/react/ui";
+} from "@welabs-io/react/ui";
 // RevealOnScroll (v4): the entry of a block as it comes into view, the base of components/motion/Reveal.tsx
-export { AnimatedList, RevealOnScroll, TypingDots } from "@imagineapps-team/react/ui/effects";
+export { AnimatedList, RevealOnScroll, TypingDots } from "@welabs-io/react/ui/effects";
 
 // TIMELINE DA LIB COM GANCHO DE TEMA
 // The lib's Timeline writes no data-slot, so app/lib.css (block TIMELINE E AVATAR) could not theme it without a
