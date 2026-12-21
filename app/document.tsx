@@ -8,7 +8,7 @@ import { HTML_LANG, type Locale } from "@/lib/i18n/config";
 import { I18nProvider } from "@/lib/i18n/provider";
 // Welabs package tokens (--wl-*)
 import "./brand/welabs.css";
-// The theme of @imagineapps-team/react (Tailwind 4 and the welabs preset), before the site's own sheets
+// The theme of @welabs-io/react (Tailwind 4 and the welabs preset), before the site's own sheets
 import "./lib.css";
 import "./globals.css";
 

@@ -1,6 +1,6 @@
 # Lib primeiro: fronteira, componentes de movimento e padrões do Domus
 
-`@imagineapps-team/react` (versão em `package.json`; confira a instalada em `node_modules/@imagineapps-team/react/dist/*.d.ts`, porque o MCP serve a publicada). Nunca cite prop de memória: confira no MCP (`search_component` -> `get_component`) ou no `.d.ts`.
+`@welabs-io/react` (versão em `package.json`; confira a instalada em `node_modules/@welabs-io/react/dist/*.d.ts`, porque o MCP serve a publicada). Nunca cite prop de memória: confira no MCP (`search_component` -> `get_component`) ou no `.d.ts`.
 
 ## Arquivos de fronteira
 
@@ -9,7 +9,7 @@
 | `components/lib/ui.tsx` | `Badge`, `Card`, `CardContent`, `Table*`; primitivas de controle `ActionButton`, `IconButton`, `RowButton`, `TextField` (ícone obrigatório, recebido como elemento `icon={<RotateCcw />}`). `Button`, `Input`, `InputGroup*` e `Field` da lib **não** saem daqui |
 | `components/lib/scene.tsx` | `Alert*`, `Avatar*`, `SegmentedControl`, `Separator`, `SplitView*`, `TimelineItem`, `Timeline` (com `data-slot="timeline"`), `AnimatedList`, `TypingDots`, `useInView`, `useReducedMotion` |
 
-Só `components/lib/*.tsx` importa `@imagineapps-team/react/*` (o pacote não traz `"use client"`). Entrada que falta (`ui/effects`, `ui/surfaces`, `charts`) vira arquivo irmão com `"use client"` reexportando só os nomes usados. Teste: `components/lib/ui-boundary.test.ts` (reprova controle nativo, classe com nome de primitiva, primitiva sem `icon=` e `className` com `bg-`/`border-`/`ring-`/`shadow-`/`outline-` numa chamada).
+Só `components/lib/*.tsx` importa `@welabs-io/react/*` (o pacote não traz `"use client"`). Entrada que falta (`ui/effects`, `ui/surfaces`, `charts`) vira arquivo irmão com `"use client"` reexportando só os nomes usados. Teste: `components/lib/ui-boundary.test.ts` (reprova controle nativo, classe com nome de primitiva, primitiva sem `icon=` e `className` com `bg-`/`border-`/`ring-`/`shadow-`/`outline-` numa chamada).
 
 ## Componente de movimento da lib antes de keyframe à mão
 
